@@ -1,0 +1,30 @@
+{
+ "title": "Continuum and Discrete 1D Inverse Spectral Uniqueness and Quantitative Stability (Lean 4)",
+ "upload_type": "software",
+ "version": "0.1.0",
+ "publication_date": "2026-12-21",
+ "license": "Apache-2.0",
+ "creators": [
+  {
+   "name": "Niedzielski, Skyler"
+  }
+ ],
+ "description": "Standalone Mathlib-only Lean 4 formalization (Lean 4.36.0 / Mathlib v4.36.0, zero sorry, strictly standard axioms propext, Classical.choice, Quot.sound) of 1D inverse spectral uniqueness and quantitative stability theorems: Ambarzumian's theorem (1929) on [0, L], an explicit O((delta + eps)^{1/4}) quantitative L^2 Ambarzumian stability bound for C^1 potentials, linearized continuum Borg uniqueness, exact nonlinear discrete Borg / Hochstadt two-spectrum uniqueness, sharp discrete Hochstadt-Lieberman / Hald half-potential uniqueness (1 <= m <= n <= 2m + 1), discrete symmetric single-spectrum uniqueness, and Sturm real simplicity and strict interlacing of discrete Schrodinger eigenvalues. Developed with AI assistance under the author's direction.",
+ "keywords": [
+  "Lean 4",
+  "Mathlib",
+  "inverse spectral theory",
+  "Ambarzumian theorem",
+  "Borg theorem",
+  "Hochstadt-Lieberman theorem",
+  "Jacobi matrices",
+  "formal verification"
+ ],
+ "related_identifiers": [
+  {
+   "relation": "isSupplementTo",
+   "identifier": "https://github.com/ChironTheCentaur/rh-lab-inverse-spectral-1d",
+   "scheme": "url"
+  }
+ ]
+}

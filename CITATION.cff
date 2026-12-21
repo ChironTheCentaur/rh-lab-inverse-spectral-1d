@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+title: "Continuum and Discrete 1D Inverse Spectral Uniqueness and Quantitative Stability (Lean 4)"
+type: software
+authors:
+  - given-names: "Skyler"
+    family-names: "Niedzielski"
+    alias: "ChironTheCentaur"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-21"
+repository-code: "https://github.com/ChironTheCentaur/rh-lab-inverse-spectral-1d"
+keywords:
+  - Lean 4
+  - Mathlib
+  - inverse spectral theory
+  - Ambarzumian theorem
+  - Borg theorem
+  - Hochstadt-Lieberman theorem
+  - formal verification
+abstract: >-
+  Standalone Mathlib-only Lean 4 formalization of continuum Ambarzumian uniqueness and explicit
+  quantitative L^2 stability, linearized continuum Borg uniqueness, and exact nonlinear discrete
+  Borg two-spectrum, Hochstadt-Lieberman half-potential, and symmetric single-spectrum uniqueness
+  theorems for 1D discrete Schrodinger matrices, verified with zero sorry and standard axioms only.
+  Developed with AI assistance under the author's direction.

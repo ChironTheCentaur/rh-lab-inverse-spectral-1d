@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "InverseSpectral1DChallenge.ambarzumian_theorem_1D",
+    "InverseSpectral1DChallenge.ambarzumian_quantitative_L2_stability_1D",
+    "InverseSpectral1DChallenge.discrete_borg_two_spectrum_uniqueness",
+    "InverseSpectral1DChallenge.discrete_hochstadt_lieberman_half_potential_uniqueness",
+    "InverseSpectral1DChallenge.discrete_symmetric_single_spectrum_uniqueness",
+    "InverseSpectral1DChallenge.schrodMatrix_charpoly_real_simple_interlacing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

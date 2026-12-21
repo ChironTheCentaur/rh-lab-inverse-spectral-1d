@@ -1,0 +1,9 @@
+InverseSpectral1D — Continuum & Discrete 1D Inverse Spectral Uniqueness and Stability in Lean 4
+Copyright 2026 Skyler Niedzielski
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0).
+Developed with AI assistance under the author's direction; every theorem is
+independently kernel-verified by Lean 4 with strictly standard axioms
+(propext, Classical.choice, Quot.sound).
