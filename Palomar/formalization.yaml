@@ -5,8 +5,11 @@ project:
   description: 'Standalone Mathlib-only Lean 4 formalization of classical 1D inverse spectral
     uniqueness and quantitative stability theorems for continuum Sturm-Liouville operators and
     discrete symmetric tridiagonal Schrodinger (Jacobi) matrices with unit off-diagonal couplings:
-    (1) Ambarzumian''s theorem (1929) on [0, L] and an explicit O((delta + eps)^{1/4}) quantitative
-    L^2 stability bound for C^1 potentials via double-primitive Neumann Rayleigh perturbation;
+    (1) a variational formulation of Ambarzumian''s (1929) uniqueness conclusion on [0, L] (zero
+    mean and nonnegative Neumann Rayleigh quotient imply q = 0 identically; the passage from free
+    Neumann spectral data to these variational hypotheses is outside the compared result) paired
+    with an explicit O((delta + eps)^{1/4}) quantitative L^2 stability bound for C^1 potentials via
+    double-primitive Neumann Rayleigh perturbation;
     (2) exact nonlinear discrete Borg / Hochstadt two-spectrum uniqueness (for every n >= 1 and
     nonzero Robin parameter alpha); (3) exact nonlinear sharp discrete Hochstadt-Lieberman / Hald
     half-potential uniqueness (for every 1 <= m <= n <= 2m + 1); (4) exact nonlinear discrete
@@ -36,8 +39,10 @@ sources:
   location: Zeitschrift fuer Physik 53 (1929), 690-695
   relationship: formalizes
   author_endorsement: n/a
-  note: Formalizes Ambarzumian's 1929 theorem on [0, L] (zero mean and nonnegative Neumann
-    Rayleigh quotient imply q = 0 identically) and pairs it with a direct quantitative L^2
+  note: Formalizes a variational formulation of Ambarzumian's 1929 uniqueness conclusion on [0, L]
+    (zero mean and nonnegative Neumann Rayleigh quotient on C^1 Neumann test functions imply q = 0
+    identically; the passage from equality with the free Neumann spectrum to these variational
+    hypotheses is outside the compared result) and pairs it with a direct quantitative L^2
     stability bound proved in Lean by double-primitive Rayleigh perturbation.
 - title: On the construction of a Jacobi matrix from spectral data
   authors:
@@ -81,12 +86,13 @@ sources:
     and linearized continuum counterparts in the library module.
 completeness:
   scope: complete
-  note: All six selected theorems in Palomar/Challenge.lean and all 20 public theorems in
+  note: All six compared theorem proofs in Palomar/Solution.lean and all 20 public theorems in
     InverseSpectral1D/InverseSpectralUniqueness1D.lean are proved with zero sorry and strictly
-    standard Lean axioms (propext, Classical.choice, Quot.sound). Discrete uniqueness theorems
-    are proved for unit off-diagonal couplings (discrete Schrodinger matrices); continuum Borg
-    theorems in the library module are linearized around q = 0 while continuum Ambarzumian
-    uniqueness and L^2 stability are fully nonlinear.
+    standard Lean axioms (propext, Classical.choice, Quot.sound). Palomar/Challenge.lean is the
+    statement file containing six deliberate sorry placeholders verified against Palomar/Solution.lean.
+    Discrete uniqueness theorems are proved for unit off-diagonal couplings (discrete Schrodinger
+    matrices); continuum Borg theorems in the library module are linearized around q = 0 while the
+    variational continuum Ambarzumian uniqueness and L^2 stability theorems are fully nonlinear.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -110,20 +116,26 @@ automation:
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is
     checked by the Lean 4 kernel using strictly standard axioms.
 fidelity:
-  divergences: None between Palomar.Challenge and Palomar.Solution. The discrete theorems treat
-    symmetric tridiagonal discrete Schrodinger matrices with unit off-diagonal entries (rather than
-    general positive off-diagonal Jacobi weights), and the rank-1 Robin hypothesis is stated via
-    the characteristic polynomial identity P_n + alpha P_{n-1} (alpha != 0).
+  divergences: None between Palomar.Challenge and Palomar.Solution. Regarding the classical
+    literature, ambarzumian_theorem_1D states a variational formulation of Ambarzumian's (1929)
+    uniqueness conclusion (assuming zero mean and nonnegative Neumann Rayleigh quotient on C^1
+    Neumann test functions), whereas the classical theorem starts from equality with the free
+    Neumann spectrum; the passage from free spectral data to these variational hypotheses is
+    outside the compared result. The discrete theorems treat symmetric tridiagonal discrete
+    Schrodinger matrices with unit off-diagonal entries (rather than general positive off-diagonal
+    Jacobi weights), and the rank-1 Robin hypothesis is stated via the characteristic polynomial
+    identity P_n + alpha P_{n-1} (alpha != 0).
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero warnings,
-    and all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry in all
+    proof-bearing modules (Palomar/Solution.lean and InverseSpectral1D/*), zero warnings, and all
+    audited declarations strictly within {propext, Classical.choice, Quot.sound}.
 alignment:
   namespace: InverseSpectral1DChallenge
   statements:
-  - source: Ambarzumian (1929), continuum zero-mean nonnegative Rayleigh uniqueness on [0, L]
+  - source: Variational formulation of Ambarzumian (1929) uniqueness conclusion on [0, L] (zero mean and nonnegative Neumann Rayleigh quotient; passage from free Neumann spectrum is outside the compared result)
     lean: InverseSpectral1DChallenge.ambarzumian_theorem_1D
     module: Palomar.Solution
     status: proved

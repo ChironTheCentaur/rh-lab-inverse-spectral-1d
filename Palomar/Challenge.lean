@@ -32,11 +32,13 @@ Self-contained Mathlib-only definitions and six challenge theorems for 1D invers
 of Sturm–Liouville and symmetric tridiagonal discrete Schrödinger (Jacobi) operators:
 
 1. `InverseSpectral1DChallenge.ambarzumian_theorem_1D`:
-   Ambarzumian's Theorem (1929) on `[0, L]`: a continuous potential `q` with zero mean and
-   nonnegative Neumann Rayleigh quotient vanishes identically on `[0, L]`.
+   Variational formulation of Ambarzumian's (1929) uniqueness conclusion on `[0, L]`: a continuous
+   potential `q` with zero mean and nonnegative Neumann Rayleigh quotient vanishes identically on
+   `[0, L]` (the passage from free Neumann spectral data to these variational hypotheses is outside
+   the compared declaration).
 2. `InverseSpectral1DChallenge.ambarzumian_quantitative_L2_stability_1D`:
-   explicit `O((δ + ε)^{1/4})` `L²` quantitative stability of Ambarzumian's theorem for `C¹`
-   potentials on `[0, L]`.
+   explicit `O((δ + ε)^{1/4})` `L²` quantitative stability of the variational Ambarzumian uniqueness
+   conclusion for `C¹` potentials on `[0, L]`.
 3. `InverseSpectral1DChallenge.discrete_borg_two_spectrum_uniqueness`:
    exact nonlinear discrete Borg / Hochstadt (1974) two-spectrum uniqueness (`∀ n ≥ 1`, `α ≠ 0`):
    matching Dirichlet and rank-1 Robin perturbed characteristic polynomials of `schrodMatrix q n`
@@ -70,9 +72,10 @@ def schrodMatrix (q : ℕ → ℝ) (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
     else if i.val + 1 = j.val ∨ j.val + 1 = i.val then 1
     else 0
 
-/-- **Ambarzumian's Theorem (1929):** if `q` is continuous on `[0, L]` (`L > 0`), has zero mean,
-and has nonnegative Neumann Rayleigh quotient on all `C¹` test functions `u` with
-`u'(0) = u'(L) = 0`, then `q ≡ 0` on `[0, L]`. -/
+/-- **Variational Formulation of Ambarzumian's (1929) Uniqueness Conclusion:** if `q` is continuous
+on `[0, L]` (`L > 0`), has zero mean, and has nonnegative Neumann Rayleigh quotient on all `C¹`
+test functions `u` with `u'(0) = u'(L) = 0`, then `q ≡ 0` on `[0, L]`. (The passage from equality
+with the free Neumann spectrum to these variational hypotheses is outside this declaration.) -/
 theorem ambarzumian_theorem_1D {L : ℝ} (hL : 0 < L) {q : ℝ → ℝ}
     (hq : ContinuousOn q (Icc 0 L))
     (hmean : ∫ x in (0 : ℝ)..L, q x = 0)
